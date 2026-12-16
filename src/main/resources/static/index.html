@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>App4 · Relaciones y Thymeleaf</title>
+    <link rel="stylesheet" href="/estilos.css">
+    <style>
+        .tarjetas { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 18px; }
+        .tarjeta { background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 16px 20px; width: 300px; }
+        .tarjeta h2 { margin-top: 0; color: #1b3a5c; font-size: 20px; }
+        .tarjeta ul { padding-left: 18px; margin: 6px 0 0; }
+        .tarjeta li { margin: 4px 0; }
+        .tipo { font-size: 13px; color: #777; margin: 12px 0 0; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+<h1>App4 · Relaciones entre entidades y Thymeleaf</h1>
+<p>Escoge el ejercicio y la página o API a la que quieres ingresar.</p>
+
+<div class="tarjetas">
+    <div class="tarjeta">
+        <h2>1 · Piratas y barcos</h2>
+        <a class="boton" href="/piratas">Ver página de piratas</a>
+        <p class="tipo">API</p>
+        <ul>
+            <li><a href="/api/pirata">/api/pirata</a></li>
+            <li><a href="/api/pirata/1">/api/pirata/1</a></li>
+            <li><a href="/api/barco">/api/barco</a></li>
+        </ul>
+    </div>
+
+    <div class="tarjeta">
+        <h2>2 · Parque de dinosaurios</h2>
+        <a class="boton" href="/recintos">Ver página de recintos</a>
+        <p class="tipo">API</p>
+        <ul>
+            <li><a href="/api/recinto">/api/recinto</a></li>
+            <li><a href="/api/recinto/1">/api/recinto/1</a></li>
+            <li><a href="/api/dinosaurio">/api/dinosaurio</a></li>
+            <li><a href="/api/dinosaurio/1">/api/dinosaurio/1</a></li>
+        </ul>
+    </div>
+
+    <div class="tarjeta">
+        <h2>3 · Héroes y superpoderes</h2>
+        <a class="boton" href="/heroes">Ver página de héroes</a>
+        <p class="tipo">API</p>
+        <ul>
+            <li><a href="/api/heroe">/api/heroe</a></li>
+            <li><a href="/api/heroe/1">/api/heroe/1</a></li>
+            <li><a href="/api/heroe/poder?nombre=Vuelo">/api/heroe/poder?nombre=Vuelo</a></li>
+            <li><a href="/api/superpoder">/api/superpoder</a></li>
+        </ul>
+    </div>
+</div>
+
+<p style="margin-top:24px"><a href="/h2-console">Consola H2</a></p>
+</body>
+</html>

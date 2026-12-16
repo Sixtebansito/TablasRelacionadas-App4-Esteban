@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${heroe.alias}">Héroe</title>
+    <link rel="stylesheet" th:href="@{/estilos.css}">
+</head>
+<body>
+<nav><a th:href="@{/}">Inicio</a><a th:href="@{/piratas}">Piratas</a><a th:href="@{/recintos}">Recintos</a><a th:href="@{/heroes}">Héroes</a></nav>
+
+<h1 th:text="${heroe.alias}">Alias</h1>
+<p><strong>Ciudad:</strong> <span th:text="${heroe.ciudad}">Ciudad</span></p>
+
+<h3>Superpoderes</h3>
+<table th:unless="${heroe.superpoderes.isEmpty()}">
+    <thead>
+    <tr>
+        <th>Superpoder</th>
+        <th>Nivel</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="poder : ${heroe.superpoderes}">
+        <td th:text="${poder.nombre}">Poder</td>
+        <td th:text="${poder.nivel}">0</td>
+    </tr>
+    </tbody>
+</table>
+<p th:if="${heroe.superpoderes.isEmpty()}" class="vacio">Aún está entrenando</p>
+
+<p><a th:href="@{/heroes}">← Volver a la lista</a></p>
+</body>
+</html>

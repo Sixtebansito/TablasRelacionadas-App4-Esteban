@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Héroes</title>
+    <link rel="stylesheet" th:href="@{/estilos.css}">
+</head>
+<body>
+<nav><a th:href="@{/}">Inicio</a><a th:href="@{/piratas}">Piratas</a><a th:href="@{/recintos}">Recintos</a><a th:href="@{/heroes}">Héroes</a></nav>
+
+<form th:action="@{/heroes/buscar}" method="get">
+    <input type="text" name="nombre" th:value="${nombre}" placeholder="Superpoder, ej: Vuelo" required>
+    <button class="boton" type="submit">Buscar</button>
+    <a th:href="@{/heroes}">Ver todos</a>
+</form>
+
+<h1 th:text="${titulo}">Héroes</h1>
+
+<table th:unless="${heroes.isEmpty()}">
+    <thead>
+    <tr>
+        <th>Id</th>
+        <th>Alias</th>
+        <th>Ciudad</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="heroe : ${heroes}">
+        <td th:text="${heroe.id}">1</td>
+        <td th:text="${heroe.alias}">Alias</td>
+        <td th:text="${heroe.ciudad}">Ciudad</td>
+        <td><a th:href="@{/heroes/{id}(id=${heroe.id})}">Ver</a></td>
+    </tr>
+    </tbody>
+</table>
+
+<p th:if="${heroes.isEmpty()}" class="vacio">No se encontraron héroes.</p>
+</body>
+</html>

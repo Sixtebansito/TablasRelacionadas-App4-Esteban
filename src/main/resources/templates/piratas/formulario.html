@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario pirata</title>
+    <link rel="stylesheet" th:href="@{/estilos.css}">
+</head>
+<body>
+<nav><a th:href="@{/}">Inicio</a><a th:href="@{/piratas}">Piratas</a><a th:href="@{/recintos}">Recintos</a><a th:href="@{/heroes}">Héroes</a></nav>
+
+<h1 th:text="${pirata.id == 0} ? 'Nuevo pirata' : 'Editar pirata'">Pirata</h1>
+
+<form th:action="@{/piratas/guardar}" th:object="${pirata}" method="post">
+    <input type="hidden" th:field="*{id}">
+
+    <label>Nombre</label>
+    <input type="text" th:field="*{nombre}" required>
+
+    <label>Recompensa</label>
+    <input type="number" step="0.01" min="0" th:field="*{recompensa}" required>
+
+    <label>Barco</label>
+    <select name="barcoId">
+        <option value="0" th:selected="${pirata.barco == null}">Náufrago</option>
+        <option th:each="barco : ${barcos}"
+                th:value="${barco.id}"
+                th:text="${barco.nombre}"
+                th:selected="${pirata.barco != null and pirata.barco.id == barco.id}">Barco</option>
+    </select>
+
+    <p><button class="boton" type="submit">Guardar</button>
+        <a th:href="@{/piratas}">Cancelar</a></p>
+</form>
+</body>
+</html>

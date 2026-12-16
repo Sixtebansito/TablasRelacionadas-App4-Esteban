@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Piratas</title>
+    <link rel="stylesheet" th:href="@{/estilos.css}">
+</head>
+<body>
+<nav><a th:href="@{/}">Inicio</a><a th:href="@{/piratas}">Piratas</a><a th:href="@{/recintos}">Recintos</a><a th:href="@{/heroes}">Héroes</a></nav>
+
+<h1>Hermandad Pirata</h1>
+<a class="boton" th:href="@{/piratas/nuevo}">Nuevo pirata</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>Id</th>
+        <th>Nombre</th>
+        <th>Recompensa</th>
+        <th>Barco</th>
+        <th></th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="pirata : ${piratas}">
+        <td th:text="${pirata.id}">1</td>
+        <td th:text="${pirata.nombre}">Nombre</td>
+        <td th:text="${#numbers.formatDecimal(pirata.recompensa, 1, 'POINT', 2, 'COMMA')}">0</td>
+        <td>
+            <span th:if="${pirata.barco != null}" th:text="${pirata.barco.nombre}">Barco</span>
+            <span th:if="${pirata.barco == null}" class="naufrago">Náufrago</span>
+        </td>
+        <td><span th:if="${pirata.recompensa > 10000}" class="se-busca">SE BUSCA</span></td>
+        <td>
+            <a th:href="@{/piratas/editar/{id}(id=${pirata.id})}">Editar</a> |
+            <a th:href="@{/piratas/eliminar/{id}(id=${pirata.id})}"
+               onclick="return confirm('¿Eliminar este pirata?')">Eliminar</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

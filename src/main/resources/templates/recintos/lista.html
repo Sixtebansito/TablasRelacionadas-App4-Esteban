@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Recintos</title>
+    <link rel="stylesheet" th:href="@{/estilos.css}">
+</head>
+<body>
+<nav><a th:href="@{/}">Inicio</a><a th:href="@{/piratas}">Piratas</a><a th:href="@{/recintos}">Recintos</a><a th:href="@{/heroes}">Héroes</a></nav>
+
+<h1>Parque de dinosaurios</h1>
+
+<div class="recinto" th:each="recinto : ${recintos}">
+    <h3>
+        <span th:text="${recinto.nombre}">Recinto</span> ·
+        <span th:text="${recinto.zona}">Zona</span>
+        (<span th:text="${#lists.size(recinto.dinosaurios)}">0</span>
+        <span th:text="${#lists.size(recinto.dinosaurios) == 1} ? 'dinosaurio' : 'dinosaurios'">dinosaurios</span>)
+    </h3>
+
+    <ul th:unless="${recinto.dinosaurios.isEmpty()}">
+        <li th:each="dino : ${recinto.dinosaurios}">
+            <span th:text="${dino.nombre}">Nombre</span>
+            (<span th:text="${dino.especie}">Especie</span>)
+            peligrosidad <span th:text="${dino.peligrosidad}">1</span>
+            <span th:if="${dino.peligrosidad >= 8}" class="peligro">¡PELIGRO!</span>
+        </li>
+    </ul>
+
+    <p th:if="${recinto.dinosaurios.isEmpty()}" class="vacio">Recinto vacío: listo para nuevos huéspedes</p>
+</div>
+</body>
+</html>
